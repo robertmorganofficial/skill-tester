@@ -1,0 +1,2461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stratum — Brand Package</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300;1,9..40,400&display=swap" rel="stylesheet" />
+  <style>
+    /* ═══════════════════════════════════════════════
+       CSS CUSTOM PROPERTIES — STRATUM DESIGN TOKENS
+    ═══════════════════════════════════════════════ */
+    :root {
+      /* Backgrounds */
+      --bg-base:       #0B0D10;
+      --bg-surface:    #13161C;
+      --bg-surface-2:  #1C2028;
+      --bg-surface-3:  #252B35;
+
+      /* Brand Colors */
+      --accent-primary:   #00E5C3;
+      --accent-secondary: #4D7FFF;
+      --accent-warm:      #FFB547;
+      --accent-danger:    #FF5E5B;
+      --accent-success:   #00D084;
+
+      /* Text */
+      --text-primary:   #EDEEF0;
+      --text-secondary: #8892A4;
+      --text-muted:     #4A5568;
+      --text-inverse:   #0B0D10;
+
+      /* Borders */
+      --border-subtle:  #1E2330;
+      --border-default: #2A3140;
+      --border-strong:  #3D4755;
+
+      /* Typography */
+      --font-display: 'Space Mono', monospace;
+      --font-body:    'DM Sans', sans-serif;
+
+      /* Spacing */
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-5: 20px;
+      --space-6: 24px;
+      --space-8: 32px;
+      --space-10: 40px;
+      --space-12: 48px;
+      --space-16: 64px;
+      --space-20: 80px;
+      --space-24: 96px;
+
+      /* Radius */
+      --radius-sm:  4px;
+      --radius-md:  8px;
+      --radius-lg:  12px;
+      --radius-xl:  20px;
+      --radius-full: 9999px;
+
+      /* Shadows */
+      --shadow-sm:  0 1px 3px rgba(0,0,0,0.4);
+      --shadow-md:  0 4px 16px rgba(0,0,0,0.5);
+      --shadow-lg:  0 8px 32px rgba(0,0,0,0.6);
+      --shadow-glow: 0 0 24px rgba(0,229,195,0.15);
+
+      /* Sidebar */
+      --sidebar-width: 240px;
+      --topnav-height: 52px;
+    }
+
+    /* ═══════════════════════════════════════════════
+       RESET & BASE
+    ═══════════════════════════════════════════════ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg-base);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      display: flex;
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding-top: var(--topnav-height);
+    }
+
+    /* ═══════════════════════════════════════════════
+       TOP NAVBAR
+    ═══════════════════════════════════════════════ */
+    .topnav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--topnav-height);
+      background: rgba(11,13,16,0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 var(--space-6);
+      z-index: 200;
+    }
+
+    .topnav-left {
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+    }
+
+    .topnav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .topnav-wordmark {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      color: var(--text-primary);
+    }
+
+    .topnav-divider {
+      width: 1px;
+      height: 18px;
+      background: var(--border-default);
+    }
+
+    .topnav-page-label {
+      font-family: var(--font-display);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .topnav-right {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+    }
+
+    .topnav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: var(--radius-md);
+      transition: color 0.15s, background 0.15s;
+    }
+
+    .topnav-link:hover {
+      color: var(--text-primary);
+      background: var(--bg-surface-2);
+    }
+
+    .topnav-link.active {
+      color: var(--text-primary);
+    }
+
+    .topnav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      font-family: var(--font-display);
+      letter-spacing: 0.04em;
+      color: var(--text-inverse);
+      background: var(--accent-primary);
+      text-decoration: none;
+      padding: 7px 14px;
+      border-radius: var(--radius-md);
+      transition: background 0.15s, box-shadow 0.15s;
+    }
+
+    .topnav-cta:hover {
+      background: #00CCB0;
+      box-shadow: 0 0 20px rgba(0,229,195,0.2);
+    }
+
+    /* Grid texture overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ═══════════════════════════════════════════════
+       SIDEBAR
+    ═══════════════════════════════════════════════ */
+    .sidebar {
+      width: var(--sidebar-width);
+      min-height: 100vh;
+      background: var(--bg-surface);
+      border-right: 1px solid var(--border-subtle);
+      position: fixed;
+      top: var(--topnav-height);
+      left: 0;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+    }
+
+    .sidebar-logo {
+      padding: var(--space-6);
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+    }
+
+    .sidebar-logo svg { flex-shrink: 0; }
+
+    .sidebar-logo-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sidebar-logo-text .brand-name {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: 0.05em;
+    }
+
+    .sidebar-logo-text .brand-meta {
+      font-size: 10px;
+      color: var(--text-muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-top: 1px;
+    }
+
+    .sidebar-section-label {
+      font-family: var(--font-display);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding: var(--space-5) var(--space-6) var(--space-2);
+    }
+
+    .sidebar-nav {
+      list-style: none;
+      padding: 0 var(--space-3) var(--space-4);
+    }
+
+    .sidebar-nav li a {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      padding: var(--space-2) var(--space-3);
+      border-radius: var(--radius-md);
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 400;
+      transition: all 0.15s ease;
+      line-height: 1.4;
+    }
+
+    .sidebar-nav li a:hover,
+    .sidebar-nav li a.active {
+      background: var(--bg-surface-2);
+      color: var(--text-primary);
+    }
+
+    .sidebar-nav li a.active {
+      color: var(--accent-primary);
+    }
+
+    .sidebar-nav li a .nav-icon {
+      width: 16px;
+      height: 16px;
+      opacity: 0.6;
+      flex-shrink: 0;
+    }
+
+    .sidebar-nav li a.active .nav-icon { opacity: 1; }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding: var(--space-4) var(--space-6);
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .sidebar-footer p {
+      font-size: 10px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .sidebar-footer .version {
+      font-family: var(--font-display);
+      color: var(--accent-primary);
+      font-size: 9px;
+    }
+
+    /* ═══════════════════════════════════════════════
+       MAIN CONTENT
+    ═══════════════════════════════════════════════ */
+    .main {
+      margin-left: var(--sidebar-width);
+      flex: 1;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ═══════════════════════════════════════════════
+       SECTION LAYOUT
+    ═══════════════════════════════════════════════ */
+    .section {
+      padding: var(--space-16) var(--space-12);
+      border-bottom: 1px solid var(--border-subtle);
+      max-width: 1100px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .section-header {
+      margin-bottom: var(--space-12);
+    }
+
+    .section-label {
+      font-family: var(--font-display);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent-primary);
+      margin-bottom: var(--space-3);
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+
+    .section-label::before {
+      content: '';
+      display: inline-block;
+      width: 20px;
+      height: 1px;
+      background: var(--accent-primary);
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.2;
+      margin-bottom: var(--space-3);
+    }
+
+    .section-desc {
+      font-size: 15px;
+      color: var(--text-secondary);
+      max-width: 560px;
+      line-height: 1.65;
+    }
+
+    /* ═══════════════════════════════════════════════
+       HERO SECTION — BRAND IDENTITY
+    ═══════════════════════════════════════════════ */
+    #brand .hero-mark {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-6);
+    }
+
+    .logo-showcase {
+      display: flex;
+      gap: var(--space-8);
+      flex-wrap: wrap;
+      margin-bottom: var(--space-10);
+    }
+
+    .logo-variant {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+
+    .logo-variant-label {
+      font-family: var(--font-display);
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .logo-box {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-8) var(--space-10);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-default);
+    }
+
+    .logo-box.dark-bg { background: var(--bg-surface); }
+    .logo-box.light-bg { background: #F0F2F5; }
+    .logo-box.accent-bg { background: var(--accent-primary); }
+
+    .logo-full {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-wordmark {
+      font-family: var(--font-display);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .logo-wordmark.size-lg { font-size: 28px; }
+    .logo-wordmark.size-md { font-size: 22px; }
+
+    .tagline-block {
+      padding: var(--space-8) 0;
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .tagline-main {
+      font-family: var(--font-display);
+      font-size: 14px;
+      color: var(--text-secondary);
+      letter-spacing: 0.05em;
+      margin-bottom: var(--space-2);
+    }
+
+    .tagline-text {
+      font-family: var(--font-display);
+      font-size: 20px;
+      color: var(--text-primary);
+    }
+
+    .tagline-text span { color: var(--accent-primary); }
+
+    /* ═══════════════════════════════════════════════
+       COLOR SYSTEM
+    ═══════════════════════════════════════════════ */
+    .color-groups {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-10);
+    }
+
+    .color-group-label {
+      font-family: var(--font-display);
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: var(--space-4);
+    }
+
+    .color-row {
+      display: flex;
+      gap: var(--space-3);
+      flex-wrap: wrap;
+    }
+
+    .color-swatch {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+      min-width: 120px;
+    }
+
+    .swatch-box {
+      height: 80px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(255,255,255,0.06);
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .swatch-box:hover { transform: scale(1.03); }
+
+    .swatch-box .copy-hint {
+      position: absolute;
+      bottom: var(--space-2);
+      right: var(--space-2);
+      background: rgba(0,0,0,0.5);
+      color: #fff;
+      font-size: 9px;
+      padding: 2px 5px;
+      border-radius: 3px;
+      opacity: 0;
+      transition: opacity 0.15s;
+      font-family: var(--font-display);
+    }
+
+    .swatch-box:hover .copy-hint { opacity: 1; }
+
+    .swatch-name {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .swatch-hex {
+      font-family: var(--font-display);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .swatch-use {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* Copied toast */
+    .toast {
+      position: fixed;
+      bottom: 32px;
+      right: 32px;
+      background: var(--bg-surface-3);
+      border: 1px solid var(--border-default);
+      color: var(--accent-primary);
+      font-family: var(--font-display);
+      font-size: 12px;
+      padding: var(--space-3) var(--space-5);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-lg);
+      transform: translateY(16px);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 9999;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* ═══════════════════════════════════════════════
+       TYPOGRAPHY
+    ═══════════════════════════════════════════════ */
+    .type-scale {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .type-row {
+      display: grid;
+      grid-template-columns: 140px 1fr auto;
+      align-items: baseline;
+      gap: var(--space-6);
+      padding: var(--space-5) 0;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .type-row:first-child { border-top: 1px solid var(--border-subtle); }
+
+    .type-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .type-name {
+      font-family: var(--font-display);
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .type-spec {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .type-sample { color: var(--text-primary); }
+    .type-sample.display-hero  { font-family: var(--font-display); font-size: 48px; font-weight: 700; line-height: 1.1; }
+    .type-sample.display-h1    { font-family: var(--font-display); font-size: 36px; font-weight: 700; line-height: 1.15; }
+    .type-sample.display-h2    { font-family: var(--font-display); font-size: 28px; font-weight: 700; line-height: 1.2; }
+    .type-sample.display-h3    { font-family: var(--font-display); font-size: 22px; font-weight: 700; line-height: 1.25; }
+    .type-sample.body-lg       { font-family: var(--font-body); font-size: 18px; font-weight: 400; line-height: 1.65; }
+    .type-sample.body-base     { font-family: var(--font-body); font-size: 15px; font-weight: 400; line-height: 1.65; }
+    .type-sample.body-sm       { font-family: var(--font-body); font-size: 13px; font-weight: 400; line-height: 1.6; }
+    .type-sample.label         { font-family: var(--font-display); font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+    .type-sample.mono-code     { font-family: var(--font-display); font-size: 13px; color: var(--accent-primary); }
+
+    .font-showcase {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-6);
+      margin-top: var(--space-10);
+    }
+
+    .font-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: var(--space-8);
+    }
+
+    .font-card-label {
+      font-family: var(--font-display);
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent-primary);
+      margin-bottom: var(--space-4);
+    }
+
+    .font-card-name {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: var(--space-2);
+    }
+
+    .font-card-name.mono { font-family: var(--font-display); }
+    .font-card-name.sans { font-family: var(--font-body); }
+
+    .font-card-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      margin-bottom: var(--space-5);
+    }
+
+    .font-card-sample {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.7;
+      border-top: 1px solid var(--border-subtle);
+      padding-top: var(--space-4);
+    }
+
+    .font-card-sample.mono { font-family: var(--font-display); font-size: 12px; }
+
+    /* ═══════════════════════════════════════════════
+       VOICE & TONE
+    ═══════════════════════════════════════════════ */
+    .voice-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-6);
+      margin-bottom: var(--space-10);
+    }
+
+    .voice-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: var(--space-8);
+    }
+
+    .voice-card-header {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      margin-bottom: var(--space-5);
+    }
+
+    .voice-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .voice-dot.yes { background: var(--accent-success); }
+    .voice-dot.no  { background: var(--accent-danger); }
+
+    .voice-card-title {
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .voice-card-title.yes { color: var(--accent-success); }
+    .voice-card-title.no  { color: var(--accent-danger); }
+
+    .voice-example {
+      padding: var(--space-4);
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      line-height: 1.55;
+      margin-bottom: var(--space-3);
+    }
+
+    .voice-example.yes { background: rgba(0,208,132,0.08); border-left: 2px solid var(--accent-success); color: var(--text-primary); }
+    .voice-example.no  { background: rgba(255,94,91,0.08);  border-left: 2px solid var(--accent-danger);  color: var(--text-secondary); text-decoration: line-through; text-decoration-color: var(--accent-danger); }
+
+    .voice-example-note {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    .personality-chips {
+      display: flex;
+      gap: var(--space-3);
+      flex-wrap: wrap;
+      margin-top: var(--space-6);
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      padding: var(--space-2) var(--space-4);
+      border-radius: var(--radius-full);
+      font-size: 13px;
+      font-weight: 500;
+      border: 1px solid;
+    }
+
+    .chip.teal   { background: rgba(0,229,195,0.08); border-color: rgba(0,229,195,0.3); color: var(--accent-primary); }
+    .chip.blue   { background: rgba(77,127,255,0.08); border-color: rgba(77,127,255,0.3); color: var(--accent-secondary); }
+    .chip.warm   { background: rgba(255,181,71,0.08); border-color: rgba(255,181,71,0.3); color: var(--accent-warm); }
+    .chip.neutral { background: var(--bg-surface-2); border-color: var(--border-default); color: var(--text-secondary); }
+
+    /* ═══════════════════════════════════════════════
+       HOMEPAGE COPY PREVIEW
+    ═══════════════════════════════════════════════ */
+    .landing-preview {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+    }
+
+    /* Browser chrome */
+    .browser-chrome {
+      background: var(--bg-surface-2);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: var(--space-3) var(--space-5);
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+    }
+
+    .browser-dots { display: flex; gap: 6px; }
+    .browser-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+    .browser-dots span:nth-child(1) { background: #FF5E5B; }
+    .browser-dots span:nth-child(2) { background: #FFB547; }
+    .browser-dots span:nth-child(3) { background: #00D084; }
+
+    .browser-url {
+      flex: 1;
+      background: var(--bg-surface-3);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-full);
+      padding: 3px var(--space-4);
+      font-family: var(--font-display);
+      font-size: 11px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .landing-body { padding: var(--space-10) var(--space-12) var(--space-16); }
+
+    /* Landing nav */
+    .lp-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: var(--space-10);
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: var(--space-12);
+    }
+
+    .lp-nav-logo {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .lp-nav-links {
+      display: flex;
+      gap: var(--space-6);
+      list-style: none;
+    }
+
+    .lp-nav-links a {
+      font-size: 13px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+
+    .lp-nav-links a:hover { color: var(--text-primary); }
+
+    .lp-nav-cta {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+    }
+
+    /* Hero */
+    .lp-hero {
+      text-align: center;
+      padding: var(--space-10) 0 var(--space-16);
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .lp-hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      background: rgba(0,229,195,0.08);
+      border: 1px solid rgba(0,229,195,0.2);
+      border-radius: var(--radius-full);
+      padding: var(--space-1) var(--space-4);
+      font-size: 12px;
+      color: var(--accent-primary);
+      font-family: var(--font-display);
+      margin-bottom: var(--space-6);
+    }
+
+    .lp-hero-badge::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      background: var(--accent-primary);
+      border-radius: 50%;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    .lp-h1 {
+      font-family: var(--font-display);
+      font-size: 42px;
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--text-primary);
+      margin-bottom: var(--space-5);
+    }
+
+    .lp-h1 span { color: var(--accent-primary); }
+
+    .lp-sub {
+      font-size: 17px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: var(--space-8);
+      max-width: 520px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .lp-hero-ctas {
+      display: flex;
+      gap: var(--space-3);
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* Stat bar */
+    .lp-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--border-subtle);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      margin-bottom: var(--space-12);
+    }
+
+    .lp-stat {
+      background: var(--bg-surface-2);
+      padding: var(--space-5) var(--space-6);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-1);
+    }
+
+    .lp-stat-value {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--accent-primary);
+    }
+
+    .lp-stat-label {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    /* Benefit grid */
+    .lp-benefits {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-5);
+      margin-bottom: var(--space-12);
+    }
+
+    .lp-benefit {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: var(--space-6);
+    }
+
+    .lp-benefit-icon {
+      width: 36px;
+      height: 36px;
+      background: rgba(0,229,195,0.1);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: var(--space-4);
+    }
+
+    .lp-benefit-title {
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: var(--space-2);
+    }
+
+    .lp-benefit-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    /* How it works */
+    .lp-hiw-title {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: var(--space-8);
+    }
+
+    .lp-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-5);
+      margin-bottom: var(--space-12);
+      position: relative;
+    }
+
+    .lp-steps::before {
+      content: '';
+      position: absolute;
+      top: 20px;
+      left: calc(33.33% - 20px);
+      right: calc(33.33% - 20px);
+      height: 1px;
+      background: var(--border-default);
+    }
+
+    .lp-step {
+      text-align: center;
+      padding: var(--space-6);
+    }
+
+    .lp-step-num {
+      width: 40px;
+      height: 40px;
+      background: var(--bg-surface-3);
+      border: 1px solid var(--border-default);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent-primary);
+      margin: 0 auto var(--space-4);
+    }
+
+    .lp-step-title {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: var(--space-2);
+    }
+
+    .lp-step-desc {
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    /* Code block */
+    .code-block {
+      background: var(--bg-base);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-lg);
+      padding: var(--space-5) var(--space-6);
+      font-family: var(--font-display);
+      font-size: 13px;
+      color: var(--accent-primary);
+      margin-bottom: var(--space-12);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .code-block::before {
+      content: 'script';
+      position: absolute;
+      top: var(--space-3);
+      right: var(--space-4);
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .code-block .code-tag { color: var(--text-muted); }
+    .code-block .code-attr { color: var(--accent-warm); }
+    .code-block .code-val { color: var(--accent-secondary); }
+
+    /* Final CTA */
+    .lp-final-cta {
+      background: linear-gradient(135deg, rgba(0,229,195,0.08), rgba(77,127,255,0.08));
+      border: 1px solid rgba(0,229,195,0.15);
+      border-radius: var(--radius-xl);
+      padding: var(--space-12);
+      text-align: center;
+    }
+
+    .lp-final-cta h2 {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: var(--space-3);
+    }
+
+    .lp-final-cta p {
+      font-size: 15px;
+      color: var(--text-secondary);
+      margin-bottom: var(--space-8);
+    }
+
+    /* ═══════════════════════════════════════════════
+       UI COMPONENTS
+    ═══════════════════════════════════════════════ */
+    .component-group {
+      margin-bottom: var(--space-10);
+    }
+
+    .component-group-title {
+      font-family: var(--font-display);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: var(--space-5);
+      padding-bottom: var(--space-3);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .component-row {
+      display: flex;
+      gap: var(--space-4);
+      flex-wrap: wrap;
+      align-items: center;
+      padding: var(--space-8);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      padding: var(--space-3) var(--space-5);
+      border-radius: var(--radius-md);
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-decoration: none;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--accent-primary);
+      color: var(--text-inverse);
+      border-color: var(--accent-primary);
+    }
+    .btn-primary:hover { background: #00CCB0; border-color: #00CCB0; box-shadow: var(--shadow-glow); }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+    .btn-secondary:hover { background: var(--bg-surface-2); border-color: var(--text-muted); }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-secondary);
+      border-color: transparent;
+    }
+    .btn-ghost:hover { background: var(--bg-surface-2); color: var(--text-primary); }
+
+    .btn-danger {
+      background: rgba(255,94,91,0.1);
+      color: var(--accent-danger);
+      border-color: rgba(255,94,91,0.3);
+    }
+    .btn-danger:hover { background: rgba(255,94,91,0.2); }
+
+    .btn-sm { padding: var(--space-2) var(--space-4); font-size: 12px; }
+    .btn-lg { padding: var(--space-4) var(--space-8); font-size: 15px; }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px var(--space-3);
+      border-radius: var(--radius-full);
+      font-size: 11px;
+      font-weight: 600;
+      font-family: var(--font-display);
+      letter-spacing: 0.04em;
+    }
+
+    .badge-success { background: rgba(0,208,132,0.12); color: var(--accent-success); border: 1px solid rgba(0,208,132,0.25); }
+    .badge-warning { background: rgba(255,181,71,0.12); color: var(--accent-warm);    border: 1px solid rgba(255,181,71,0.25); }
+    .badge-danger  { background: rgba(255,94,91,0.12);  color: var(--accent-danger);  border: 1px solid rgba(255,94,91,0.25); }
+    .badge-info    { background: rgba(77,127,255,0.12); color: var(--accent-secondary); border: 1px solid rgba(77,127,255,0.25); }
+    .badge-neutral { background: var(--bg-surface-2); color: var(--text-secondary); border: 1px solid var(--border-default); }
+
+    .badge .dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    /* Inputs */
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    .input-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .input {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-md);
+      padding: var(--space-3) var(--space-4);
+      font-family: var(--font-body);
+      font-size: 14px;
+      color: var(--text-primary);
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+      width: 240px;
+    }
+
+    .input::placeholder { color: var(--text-muted); }
+    .input:focus { border-color: var(--accent-primary); box-shadow: 0 0 0 3px rgba(0,229,195,0.1); }
+    .input.input-error { border-color: var(--accent-danger); }
+    .input.input-error:focus { box-shadow: 0 0 0 3px rgba(255,94,91,0.1); }
+
+    .input-hint { font-size: 11px; color: var(--text-muted); }
+    .input-hint.error { color: var(--accent-danger); }
+
+    /* Cards */
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: var(--space-6);
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .card:hover { border-color: var(--border-strong); box-shadow: var(--shadow-md); }
+
+    .card-title {
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: var(--space-2);
+    }
+
+    .card-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: var(--space-4);
+    }
+
+    .card-stat-value {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .card-stat-delta {
+      font-size: 12px;
+      color: var(--accent-success);
+      font-weight: 600;
+    }
+
+    .card-stat-delta.negative { color: var(--accent-danger); }
+
+    .cards-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-4);
+    }
+
+    /* Toggle */
+    .toggle-wrap {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle {
+      width: 36px;
+      height: 20px;
+      background: var(--bg-surface-3);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-full);
+      position: relative;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .toggle.on { background: var(--accent-primary); border-color: var(--accent-primary); }
+
+    .toggle::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 14px;
+      height: 14px;
+      background: #fff;
+      border-radius: 50%;
+      transition: transform 0.2s;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+    }
+
+    .toggle.on::after { transform: translateX(16px); }
+
+    .toggle-label { font-size: 13px; color: var(--text-secondary); }
+
+    /* ═══════════════════════════════════════════════
+       DASHBOARD MOCKUP
+    ═══════════════════════════════════════════════ */
+    .dashboard-frame {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+    }
+
+    .dashboard-topbar {
+      background: var(--bg-surface-2);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: var(--space-4) var(--space-6);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+    }
+
+    .dashboard-topbar-left {
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+    }
+
+    .site-selector {
+      background: var(--bg-surface-3);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-md);
+      padding: var(--space-2) var(--space-4);
+      font-family: var(--font-display);
+      font-size: 12px;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      cursor: pointer;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      background: var(--accent-primary);
+      border-radius: 50%;
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+
+    .live-count {
+      font-family: var(--font-display);
+      font-size: 12px;
+      color: var(--accent-primary);
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+
+    .dashboard-body {
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      min-height: 420px;
+    }
+
+    .dashboard-main { padding: var(--space-6); border-right: 1px solid var(--border-subtle); }
+    .dashboard-side { padding: var(--space-6); }
+
+    .dashboard-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-3);
+      margin-bottom: var(--space-6);
+    }
+
+    .dash-stat {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: var(--space-4);
+    }
+
+    .dash-stat-label {
+      font-size: 10px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-family: var(--font-display);
+      margin-bottom: var(--space-2);
+    }
+
+    .dash-stat-value {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .dash-stat-delta {
+      font-size: 11px;
+      margin-top: 2px;
+    }
+
+    .dash-stat-delta.up { color: var(--accent-success); }
+    .dash-stat-delta.down { color: var(--accent-danger); }
+
+    /* Chart */
+    .chart-area {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: var(--space-5);
+      height: 200px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+    }
+
+    .chart-bar {
+      flex: 1;
+      border-radius: 3px 3px 0 0;
+      background: rgba(0,229,195,0.15);
+      border: 1px solid rgba(0,229,195,0.25);
+      border-bottom: none;
+      transition: background 0.15s;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .chart-bar:hover { background: rgba(0,229,195,0.3); }
+    .chart-bar.highlight { background: rgba(0,229,195,0.4); border-color: var(--accent-primary); }
+
+    .chart-label {
+      position: absolute;
+      bottom: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: var(--font-display);
+      font-size: 9px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    /* Sources list */
+    .sources-title {
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: var(--space-4);
+    }
+
+    .source-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      padding: var(--space-3) 0;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .source-row:last-child { border-bottom: none; }
+
+    .source-icon {
+      width: 24px;
+      height: 24px;
+      background: var(--bg-surface-3);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      flex-shrink: 0;
+    }
+
+    .source-name { font-size: 12px; color: var(--text-primary); flex: 1; }
+    .source-pct { font-family: var(--font-display); font-size: 12px; color: var(--text-secondary); }
+    .source-bar-wrap { width: 60px; }
+    .source-bar { height: 3px; background: var(--bg-surface-3); border-radius: 2px; }
+    .source-bar-fill { height: 100%; background: var(--accent-primary); border-radius: 2px; }
+
+    /* ═══════════════════════════════════════════════
+       SECTION DIVIDER
+    ═══════════════════════════════════════════════ */
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border-subtle), transparent);
+      margin: var(--space-8) 0;
+    }
+
+    /* ═══════════════════════════════════════════════
+       UTILITIES
+    ═══════════════════════════════════════════════ */
+    .flex { display: flex; }
+    .flex-col { flex-direction: column; }
+    .items-center { align-items: center; }
+    .gap-2 { gap: var(--space-2); }
+    .gap-3 { gap: var(--space-3); }
+    .gap-4 { gap: var(--space-4); }
+    .mt-2 { margin-top: var(--space-2); }
+    .mt-4 { margin-top: var(--space-4); }
+    .mt-6 { margin-top: var(--space-6); }
+    .mt-8 { margin-top: var(--space-8); }
+
+    /* ═══════════════════════════════════════════════
+       SCROLLBAR
+    ═══════════════════════════════════════════════ */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════
+       TOP NAVBAR
+  ═══════════════════════════════════════════════ -->
+  <header class="topnav">
+    <div class="topnav-left">
+      <a class="topnav-logo" href="brand-package.html">
+        <svg width="22" height="22" viewBox="0 0 28 28" fill="none">
+          <rect width="28" height="28" rx="6" fill="#13161C"/>
+          <rect x="5" y="7"    width="18" height="3" rx="1.5" fill="#00E5C3"/>
+          <rect x="5" y="12.5" width="14" height="3" rx="1.5" fill="#00E5C3" opacity="0.65"/>
+          <rect x="5" y="18"   width="10" height="3" rx="1.5" fill="#00E5C3" opacity="0.35"/>
+        </svg>
+        <span class="topnav-wordmark">STRATUM</span>
+      </a>
+      <div class="topnav-divider"></div>
+      <span class="topnav-page-label">Brand Package</span>
+    </div>
+    <nav class="topnav-right">
+      <a class="topnav-link" href="index.html">
+        <svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M2 6L7 2l5 4v6a1 1 0 01-1 1H8.5v-3h-3v3H3a1 1 0 01-1-1V6z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+        Home
+      </a>
+      <a class="topnav-link active" href="brand-package.html">
+        <svg width="13" height="13" viewBox="0 0 14 14" fill="none"><rect x="2" y="2" width="10" height="10" rx="1.5" stroke="currentColor" stroke-width="1.3"/><path d="M2 5h10" stroke="currentColor" stroke-width="1.3"/></svg>
+        Brand Kit
+      </a>
+      <a class="topnav-cta" href="webinar-landing.html">
+        Webinar Page
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M6 2l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </nav>
+  </header>
+
+  <!-- ═══════════════════════════════════════════════
+       SIDEBAR
+  ═══════════════════════════════════════════════ -->
+  <nav class="sidebar">
+    <div class="sidebar-logo">
+      <!-- Logo Mark SVG -->
+      <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="28" height="28" rx="6" fill="#13161C"/>
+        <rect x="5" y="7" width="18" height="3" rx="1.5" fill="#00E5C3"/>
+        <rect x="5" y="12.5" width="14" height="3" rx="1.5" fill="#00E5C3" opacity="0.65"/>
+        <rect x="5" y="18" width="10" height="3" rx="1.5" fill="#00E5C3" opacity="0.35"/>
+      </svg>
+      <div class="sidebar-logo-text">
+        <span class="brand-name">STRATUM</span>
+        <span class="brand-meta">Brand Package v1.0</span>
+      </div>
+    </div>
+
+    <div class="sidebar-section-label">Identity</div>
+    <ul class="sidebar-nav">
+      <li><a href="#brand" class="active">
+        <svg class="nav-icon" viewBox="0 0 16 16" fill="none"><rect x="2" y="3" width="12" height="2" rx="1" fill="currentColor"/><rect x="2" y="7" width="9" height="2" rx="1" fill="currentColor" opacity="0.6"/><rect x="2" y="11" width="6" height="2" rx="1" fill="currentColor" opacity="0.3"/></svg>
+        Brand Identity
+      </a></li>
+      <li><a href="#colors">
+        <svg class="nav-icon" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="5" stroke="currentColor" stroke-width="1.5"/><path d="M8 3v5l3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        Color System
+      </a></li>
+      <li><a href="#typography">
+        <svg class="nav-icon" viewBox="0 0 16 16" fill="none"><path d="M3 4h10M8 4v9M5 13h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        Typography
+      </a></li>
+    </ul>
+
+    <div class="sidebar-section-label">Messaging</div>
+    <ul class="sidebar-nav">
+      <li><a href="#voice">
+        <svg class="nav-icon" viewBox="0 0 16 16" fill="none"><path d="M2 5h12M2 8h8M2 11h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        Voice & Tone
+      </a></li>
+      <li><a href="#copy">
+        <svg class="nav-icon" viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M5 6h6M5 9h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        Homepage Copy
+      </a></li>
+    </ul>
+
+    <div class="sidebar-section-label">Components</div>
+    <ul class="sidebar-nav">
+      <li><a href="#components">
+        <svg class="nav-icon" viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="5" height="5" rx="1" fill="currentColor" opacity="0.5"/><rect x="9" y="2" width="5" height="5" rx="1" fill="currentColor"/><rect x="2" y="9" width="5" height="5" rx="1" fill="currentColor"/><rect x="9" y="9" width="5" height="5" rx="1" fill="currentColor" opacity="0.5"/></svg>
+        UI Components
+      </a></li>
+      <li><a href="#dashboard">
+        <svg class="nav-icon" viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="10" y="2" width="4" height="6" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="2" y="10" width="4" height="4" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="8" y="10" width="6" height="4" rx="1" stroke="currentColor" stroke-width="1.5"/></svg>
+        Dashboard Demo
+      </a></li>
+    </ul>
+
+    <div class="sidebar-footer">
+      <p class="version">v1.0.0</p>
+      <p>Generated with Claude Code + marketing skills stack.</p>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════════
+       MAIN CONTENT
+  ═══════════════════════════════════════════════ -->
+  <main class="main">
+
+    <!-- ────────────────────────────────
+         1. BRAND IDENTITY
+    ──────────────────────────────── -->
+    <section class="section" id="brand">
+      <div class="section-header">
+        <div class="section-label">01 — Brand Identity</div>
+        <h1 class="section-title">Stratum</h1>
+        <p class="section-desc">Privacy-first website analytics for developers and founders who are done with cookie consent banners and GDPR anxiety.</p>
+      </div>
+
+      <!-- Logo Showcase -->
+      <div class="logo-showcase">
+        <div class="logo-variant">
+          <div class="logo-variant-label">Primary — Dark</div>
+          <div class="logo-box dark-bg">
+            <div class="logo-full">
+              <svg width="32" height="32" viewBox="0 0 28 28" fill="none">
+                <rect width="28" height="28" rx="6" fill="#1C2028"/>
+                <rect x="5" y="7" width="18" height="3" rx="1.5" fill="#00E5C3"/>
+                <rect x="5" y="12.5" width="14" height="3" rx="1.5" fill="#00E5C3" opacity="0.65"/>
+                <rect x="5" y="18" width="10" height="3" rx="1.5" fill="#00E5C3" opacity="0.35"/>
+              </svg>
+              <span class="logo-wordmark size-lg" style="color:#EDEEF0;">STRATUM</span>
+            </div>
+          </div>
+        </div>
+        <div class="logo-variant">
+          <div class="logo-variant-label">Primary — Light</div>
+          <div class="logo-box light-bg">
+            <div class="logo-full">
+              <svg width="32" height="32" viewBox="0 0 28 28" fill="none">
+                <rect width="28" height="28" rx="6" fill="#0B0D10"/>
+                <rect x="5" y="7" width="18" height="3" rx="1.5" fill="#00E5C3"/>
+                <rect x="5" y="12.5" width="14" height="3" rx="1.5" fill="#00E5C3" opacity="0.65"/>
+                <rect x="5" y="18" width="10" height="3" rx="1.5" fill="#00E5C3" opacity="0.35"/>
+              </svg>
+              <span class="logo-wordmark size-lg" style="color:#0B0D10;">STRATUM</span>
+            </div>
+          </div>
+        </div>
+        <div class="logo-variant">
+          <div class="logo-variant-label">Mark Only</div>
+          <div class="logo-box dark-bg">
+            <svg width="48" height="48" viewBox="0 0 28 28" fill="none">
+              <rect width="28" height="28" rx="6" fill="#1C2028"/>
+              <rect x="5" y="7" width="18" height="3" rx="1.5" fill="#00E5C3"/>
+              <rect x="5" y="12.5" width="14" height="3" rx="1.5" fill="#00E5C3" opacity="0.65"/>
+              <rect x="5" y="18" width="10" height="3" rx="1.5" fill="#00E5C3" opacity="0.35"/>
+            </svg>
+          </div>
+        </div>
+        <div class="logo-variant">
+          <div class="logo-variant-label">On Accent</div>
+          <div class="logo-box accent-bg">
+            <div class="logo-full">
+              <svg width="32" height="32" viewBox="0 0 28 28" fill="none">
+                <rect width="28" height="28" rx="6" fill="rgba(0,0,0,0.2)"/>
+                <rect x="5" y="7" width="18" height="3" rx="1.5" fill="#0B0D10"/>
+                <rect x="5" y="12.5" width="14" height="3" rx="1.5" fill="#0B0D10" opacity="0.65"/>
+                <rect x="5" y="18" width="10" height="3" rx="1.5" fill="#0B0D10" opacity="0.35"/>
+              </svg>
+              <span class="logo-wordmark size-lg" style="color:#0B0D10;">STRATUM</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tagline -->
+      <div class="tagline-block">
+        <div class="tagline-main">Primary Tagline</div>
+        <div class="tagline-text">Analytics that <span>respects your visitors</span>. And your sanity.</div>
+      </div>
+
+      <div class="mt-8">
+        <div class="tagline-main" style="margin-bottom: 12px;">Secondary Taglines</div>
+        <div class="flex flex-col gap-2">
+          <div style="font-size:15px; color: var(--text-secondary);">→ Know your traffic. Not your visitors.</div>
+          <div style="font-size:15px; color: var(--text-secondary);">→ The last analytics tool you'll need to explain to your lawyer.</div>
+          <div style="font-size:15px; color: var(--text-secondary);">→ Drop one script tag. Kill the cookie banner.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ────────────────────────────────
+         2. COLOR SYSTEM
+    ──────────────────────────────── -->
+    <section class="section" id="colors">
+      <div class="section-header">
+        <div class="section-label">02 — Color System</div>
+        <h2 class="section-title">Colors</h2>
+        <p class="section-desc">A dark-first palette rooted in precision and data. Click any swatch to copy the hex value.</p>
+      </div>
+
+      <div class="color-groups">
+
+        <div>
+          <div class="color-group-label">Brand — Accent</div>
+          <div class="color-row" style="background:transparent; border:none; padding:0;">
+            <div class="color-swatch">
+              <div class="swatch-box" style="background:#00E5C3;" onclick="copyColor('#00E5C3')"><div class="copy-hint">Copy</div></div>
+              <div class="swatch-name">Primary</div>
+              <div class="swatch-hex">#00E5C3</div>
+              <div class="swatch-use">CTAs, links, highlights, data values</div>
+            </div>
+            <div class="color-swatch">
+              <div class="swatch-box" style="background:#4D7FFF;" onclick="copyColor('#4D7FFF')"><div class="copy-hint">Copy</div></div>
+              <div class="swatch-name">Secondary</div>
+              <div class="swatch-hex">#4D7FFF</div>
+              <div class="swatch-use">Secondary actions, badges, links</div>
+            </div>
+            <div class="color-swatch">
+              <div class="swatch-box" style="background:#FFB547;" onclick="copyColor('#FFB547')"><div class="copy-hint">Copy</div></div>
+              <div class="swatch-name">Warm</div>
+              <div class="swatch-hex">#FFB547</div>
+              <div class="swatch-use">Warnings, highlights, callouts</div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="color-group-label">Semantic</div>
+          <div class="color-row" style="background:transparent; border:none; padding:0;">
+            <div class="color-swatch">
+              <div class="swatch-box" style="background:#00D084;" onclick="copyColor('#00D084')"><div class="copy-hint">Copy</div></div>
+              <div class="swatch-name">Success</div>
+              <div class="swatch-hex">#00D084</div>
+              <div class="swatch-use">Positive states, upward trends</div>
+            </div>
+            <div class="color-swatch">
+              <div class="swatch-box" style="background:#FF5E5B;" onclick="copyColor('#FF5E5B')"><div class="copy-hint">Copy</div></div>
+              <div class="swatch-name">Danger</div>
+              <div class="swatch-hex">#FF5E5B</div>
+              <div class="swatch-use">Errors, destructive actions, alerts</div>
+            </div>
+            <div class="color-swatch">
+              <div class="swatch-box" style="background:#FFB547;" onclick="copyColor('#FFB547')"><div class="copy-hint">Copy</div></div>
+              <div class="swatch-name">Warning</div>
+              <div class="swatch-hex">#FFB547</div>
+              <div class="swatch-use">Caution states, near-limit alerts</div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="color-group-label">Backgrounds</div>
+          <div class="color-row" style="background:transparent; border:none; padding:0;">
+            <div class="color-swatch">
+              <div class="swatch-box" style="background:#0B0D10; border: 1px solid #2A3140;" onclick="copyColor('#0B0D10')"><div class="copy-hint">Copy</div></div>
+              <div class="swatch-name">Base</div>
+              <div class="swatch-hex">#0B0D10</div>
+              <div class="swatch-use">Page background</div>
+            </div>
+            <div class="color-swatch">
+              <div class="swatch-box" style="background:#13161C; border: 1px solid #2A3140;" onclick="copyColor('#13161C')"><div class="copy-hint">Copy</div></div>
+              <div class="swatch-name">Surface</div>
+              <div class="swatch-hex">#13161C</div>
+              <div class="swatch-use">Cards, sidebar, panels</div>
+            </div>
+            <div class="color-swatch">
+              <div class="swatch-box" style="background:#1C2028; border: 1px solid #2A3140;" onclick="copyColor('#1C2028')"><div class="copy-hint">Copy</div></div>
+              <div class="swatch-name">Surface 2</div>
+              <div class="swatch-hex">#1C2028</div>
+              <div class="swatch-use">Inputs, nested cards</div>
+            </div>
+            <div class="color-swatch">
+              <div class="swatch-box" style="background:#252B35; border: 1px solid #2A3140;" onclick="copyColor('#252B35')"><div class="copy-hint">Copy</div></div>
+              <div class="swatch-name">Surface 3</div>
+              <div class="swatch-hex">#252B35</div>
+              <div class="swatch-use">Hover states, dropdowns</div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="color-group-label">Text</div>
+          <div class="color-row" style="background:transparent; border:none; padding:0;">
+            <div class="color-swatch">
+              <div class="swatch-box" style="background:#EDEEF0; border: 1px solid #2A3140;" onclick="copyColor('#EDEEF0')"><div class="copy-hint">Copy</div></div>
+              <div class="swatch-name">Primary</div>
+              <div class="swatch-hex">#EDEEF0</div>
+              <div class="swatch-use">Headings, primary text</div>
+            </div>
+            <div class="color-swatch">
+              <div class="swatch-box" style="background:#8892A4; border: 1px solid #2A3140;" onclick="copyColor('#8892A4')"><div class="copy-hint">Copy</div></div>
+              <div class="swatch-name">Secondary</div>
+              <div class="swatch-hex">#8892A4</div>
+              <div class="swatch-use">Body text, descriptions</div>
+            </div>
+            <div class="color-swatch">
+              <div class="swatch-box" style="background:#4A5568; border: 1px solid #2A3140;" onclick="copyColor('#4A5568')"><div class="copy-hint">Copy</div></div>
+              <div class="swatch-name">Muted</div>
+              <div class="swatch-hex">#4A5568</div>
+              <div class="swatch-use">Placeholders, metadata, labels</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ────────────────────────────────
+         3. TYPOGRAPHY
+    ──────────────────────────────── -->
+    <section class="section" id="typography">
+      <div class="section-header">
+        <div class="section-label">03 — Typography</div>
+        <h2 class="section-title">Type System</h2>
+        <p class="section-desc">Two typefaces. Space Mono carries the technical, precise voice. DM Sans handles clarity and readability at body scale.</p>
+      </div>
+
+      <div class="font-showcase">
+        <div class="font-card">
+          <div class="font-card-label">Display / Headings / UI Labels</div>
+          <div class="font-card-name mono">Space Mono</div>
+          <div class="font-card-desc">Monospaced. Technical. Authoritative. Used for all headings, UI labels, numeric data, and code snippets. Signals precision.</div>
+          <div class="font-card-sample mono">
+            ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>
+            abcdefghijklmnopqrstuvwxyz<br>
+            0123456789 !@#$%^&*()
+          </div>
+        </div>
+        <div class="font-card">
+          <div class="font-card-label">Body / Long-form / Descriptions</div>
+          <div class="font-card-name sans">DM Sans</div>
+          <div class="font-card-desc">Geometric sans-serif. Warm but professional. Used for all body copy, UI descriptions, and long-form reading. Signals approachability.</div>
+          <div class="font-card-sample">
+            ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>
+            abcdefghijklmnopqrstuvwxyz<br>
+            0123456789 !@#$%^&*()
+          </div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="type-scale">
+        <div class="type-row">
+          <div class="type-meta">
+            <div class="type-name">Hero</div>
+            <div class="type-spec">Space Mono 700 · 48px · 1.1</div>
+          </div>
+          <div class="type-sample display-hero">Analytics, re-thought.</div>
+        </div>
+        <div class="type-row">
+          <div class="type-meta">
+            <div class="type-name">H1</div>
+            <div class="type-spec">Space Mono 700 · 36px · 1.15</div>
+          </div>
+          <div class="type-sample display-h1">No cookies. No consent.</div>
+        </div>
+        <div class="type-row">
+          <div class="type-meta">
+            <div class="type-name">H2</div>
+            <div class="type-spec">Space Mono 700 · 28px · 1.2</div>
+          </div>
+          <div class="type-sample display-h2">How it works</div>
+        </div>
+        <div class="type-row">
+          <div class="type-meta">
+            <div class="type-name">H3</div>
+            <div class="type-spec">Space Mono 700 · 22px · 1.25</div>
+          </div>
+          <div class="type-sample display-h3">Privacy by architecture</div>
+        </div>
+        <div class="type-row">
+          <div class="type-meta">
+            <div class="type-name">Body LG</div>
+            <div class="type-spec">DM Sans 400 · 18px · 1.65</div>
+          </div>
+          <div class="type-sample body-lg">Drop in one script tag. Get real-time analytics, zero cookies, and a dashboard your whole team will actually use.</div>
+        </div>
+        <div class="type-row">
+          <div class="type-meta">
+            <div class="type-name">Body</div>
+            <div class="type-spec">DM Sans 400 · 15px · 1.65</div>
+          </div>
+          <div class="type-sample body-base">Stratum uses fingerprint-free session aggregation. No personal data is ever collected or stored — not in "privacy mode," but by design.</div>
+        </div>
+        <div class="type-row">
+          <div class="type-meta">
+            <div class="type-name">Body SM</div>
+            <div class="type-spec">DM Sans 400 · 13px · 1.6</div>
+          </div>
+          <div class="type-sample body-sm">Compatible with all major frameworks. Works anywhere you can paste a script tag.</div>
+        </div>
+        <div class="type-row">
+          <div class="type-meta">
+            <div class="type-name">Label</div>
+            <div class="type-spec">Space Mono 700 · 11px · uppercase</div>
+          </div>
+          <div class="type-sample label">Traffic sources</div>
+        </div>
+        <div class="type-row">
+          <div class="type-meta">
+            <div class="type-name">Code / Mono</div>
+            <div class="type-spec">Space Mono 400 · 13px</div>
+          </div>
+          <div class="type-sample mono-code">&lt;script src="https://cdn.stratum.so/s.js" data-site="YOUR_ID"&gt;&lt;/script&gt;</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ────────────────────────────────
+         4. VOICE & TONE
+    ──────────────────────────────── -->
+    <section class="section" id="voice">
+      <div class="section-header">
+        <div class="section-label">04 — Voice & Tone</div>
+        <h2 class="section-title">Voice & Tone</h2>
+        <p class="section-desc">Stratum sounds like a senior engineer who happens to be a good writer. Direct, technically confident, occasionally dry. Never corporate.</p>
+      </div>
+
+      <div class="personality-chips" style="margin-bottom: var(--space-8);">
+        <span class="chip teal">Direct</span>
+        <span class="chip teal">Precise</span>
+        <span class="chip blue">Technically confident</span>
+        <span class="chip warm">Slightly irreverent</span>
+        <span class="chip neutral">Honest</span>
+        <span class="chip neutral">Calm</span>
+      </div>
+
+      <div class="voice-grid">
+        <div class="voice-card">
+          <div class="voice-card-header">
+            <div class="voice-dot yes"></div>
+            <div class="voice-card-title yes">Do This</div>
+          </div>
+          <div class="voice-example yes">Drop one script tag. See your traffic in 60 seconds.</div>
+          <div class="voice-example yes">No cookies. No consent banners. No GDPR anxiety.</div>
+          <div class="voice-example yes">Your dashboard is accurate. Ad blockers don't touch us — we see 97% of your real traffic.</div>
+          <div class="voice-example yes">GA is free because you pay with your users' data.</div>
+        </div>
+        <div class="voice-card">
+          <div class="voice-card-header">
+            <div class="voice-dot no"></div>
+            <div class="voice-card-title no">Not This</div>
+          </div>
+          <div class="voice-example no">Leverage our innovative, best-in-class analytics platform to streamline your data strategy!</div>
+          <div class="voice-example no">We are proud to offer a revolutionary privacy-first solution for modern enterprises.</div>
+          <div class="voice-example no">Our cutting-edge technology empowers stakeholders to make impactful data-driven decisions.</div>
+          <div class="voice-example no">Sign Up! It's Free! Get Started Today! Don't miss out!</div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: var(--space-5);">
+        <div class="voice-card">
+          <div class="voice-card-header">
+            <div style="font-family: var(--font-display); font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-primary);">Headlines</div>
+          </div>
+          <div style="font-size:13px; color: var(--text-secondary); line-height:1.6;">Short. Declarative. Make a claim. No question marks in hero headlines. Lead with the outcome, not the feature.</div>
+        </div>
+        <div class="voice-card">
+          <div class="voice-card-header">
+            <div style="font-family: var(--font-display); font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-secondary);">Body</div>
+          </div>
+          <div style="font-size:13px; color: var(--text-secondary); line-height:1.6;">Short sentences. Active voice. Cut every word that doesn't add meaning. Respect the reader's time — they're scanning, not reading.</div>
+        </div>
+        <div class="voice-card">
+          <div class="voice-card-header">
+            <div style="font-family: var(--font-display); font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-warm);">CTAs</div>
+          </div>
+          <div style="font-size:13px; color: var(--text-secondary); line-height:1.6;">Action verb + what they get. "Start Free Trial" beats "Sign Up." Avoid: Submit, Learn More, Click Here, Get Started (alone).</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ────────────────────────────────
+         5. HOMEPAGE COPY
+    ──────────────────────────────── -->
+    <section class="section" id="copy">
+      <div class="section-header">
+        <div class="section-label">05 — Homepage Copy</div>
+        <h2 class="section-title">Landing Page</h2>
+        <p class="section-desc">Full homepage copy rendered as a real page preview. Copy written using the copywriting skill principles.</p>
+      </div>
+
+      <div class="landing-preview">
+        <!-- Browser Chrome -->
+        <div class="browser-chrome">
+          <div class="browser-dots">
+            <span></span><span></span><span></span>
+          </div>
+          <div class="browser-url">stratum.so</div>
+        </div>
+
+        <!-- Landing Page Body -->
+        <div class="landing-body">
+
+          <!-- Nav -->
+          <nav class="lp-nav">
+            <div class="lp-nav-logo">
+              <svg width="22" height="22" viewBox="0 0 28 28" fill="none">
+                <rect width="28" height="28" rx="6" fill="#1C2028"/>
+                <rect x="5" y="7" width="18" height="3" rx="1.5" fill="#00E5C3"/>
+                <rect x="5" y="12.5" width="14" height="3" rx="1.5" fill="#00E5C3" opacity="0.65"/>
+                <rect x="5" y="18" width="10" height="3" rx="1.5" fill="#00E5C3" opacity="0.35"/>
+              </svg>
+              STRATUM
+            </div>
+            <ul class="lp-nav-links">
+              <li><a href="#">Pricing</a></li>
+              <li><a href="#">Docs</a></li>
+              <li><a href="#">Blog</a></li>
+              <li><a href="#">Changelog</a></li>
+            </ul>
+            <div class="lp-nav-cta">
+              <a href="#" class="btn btn-secondary btn-sm">Sign in</a>
+              <a href="#" class="btn btn-primary btn-sm">Try free</a>
+            </div>
+          </nav>
+
+          <!-- Hero -->
+          <div class="lp-hero">
+            <div class="lp-hero-badge">Now tracking 2,400+ sites</div>
+            <h1 class="lp-h1">Analytics that respects<br/>your visitors. <span>And your sanity.</span></h1>
+            <p class="lp-sub">Replace Google Analytics with something lighter, simpler, and GDPR-compliant by default. One script tag. No cookies. Real-time data. No lawyer required.</p>
+            <div class="lp-hero-ctas">
+              <a href="#" class="btn btn-primary btn-lg">Start free — no card needed</a>
+              <a href="#" class="btn btn-secondary btn-lg">See live demo</a>
+            </div>
+          </div>
+
+          <!-- Code snippet -->
+          <div class="code-block">
+            <span class="code-tag">&lt;script </span><span class="code-attr">src</span><span class="code-tag">=</span><span class="code-val">"https://cdn.stratum.so/s.js"</span>
+            <span class="code-attr"> data-site</span><span class="code-tag">=</span><span class="code-val">"YOUR_ID"</span>
+            <span class="code-tag"> async&gt;&lt;/script&gt;</span>
+            <br/><span style="color: var(--text-muted); font-size: 11px;">// That's it. Seriously.</span>
+          </div>
+
+          <!-- Stats -->
+          <div class="lp-stats">
+            <div class="lp-stat">
+              <div class="lp-stat-value">&lt;1KB</div>
+              <div class="lp-stat-label">Script size (vs 45KB+ for Google Analytics)</div>
+            </div>
+            <div class="lp-stat">
+              <div class="lp-stat-value">97%</div>
+              <div class="lp-stat-label">Traffic visibility. Ad blockers don't block us.</div>
+            </div>
+            <div class="lp-stat">
+              <div class="lp-stat-value">0</div>
+              <div class="lp-stat-label">Cookies placed on visitor browsers. Ever.</div>
+            </div>
+          </div>
+
+          <!-- Benefits -->
+          <div class="lp-benefits">
+            <div class="lp-benefit">
+              <div class="lp-benefit-icon">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 2L2 16h14L9 2z" stroke="#00E5C3" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 7v4M9 13v.5" stroke="#00E5C3" stroke-width="1.5" stroke-linecap="round"/></svg>
+              </div>
+              <div class="lp-benefit-title">Privacy by architecture</div>
+              <div class="lp-benefit-desc">Not a privacy "mode." Not a setting. We physically cannot collect personal data — it's not in the code. Your visitors are always anonymous.</div>
+            </div>
+            <div class="lp-benefit">
+              <div class="lp-benefit-icon">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="6" stroke="#00E5C3" stroke-width="1.5"/><path d="M9 5v4l3 2" stroke="#00E5C3" stroke-width="1.5" stroke-linecap="round"/></svg>
+              </div>
+              <div class="lp-benefit-title">Real-time. No sampling.</div>
+              <div class="lp-benefit-desc">See who's on your site right now. All data is exact — no estimates, no sampling. What you see is what happened.</div>
+            </div>
+            <div class="lp-benefit">
+              <div class="lp-benefit-icon">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 15l4-4 3 3 5-7" stroke="#00E5C3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="lp-benefit-title">Simple by design</div>
+              <div class="lp-benefit-desc">One dashboard. All your key metrics. No certification required to read it. Share a public link with your team or investors.</div>
+            </div>
+          </div>
+
+          <!-- How it works -->
+          <h2 class="lp-hiw-title">Up and running in three steps</h2>
+          <div class="lp-steps">
+            <div class="lp-step">
+              <div class="lp-step-num">01</div>
+              <div class="lp-step-title">Add the script tag</div>
+              <div class="lp-step-desc">Paste one line of HTML into your site's &lt;head&gt;. No configuration. No dependencies. Works everywhere.</div>
+            </div>
+            <div class="lp-step">
+              <div class="lp-step-num">02</div>
+              <div class="lp-step-title">Open your dashboard</div>
+              <div class="lp-step-desc">Log in and see data start flowing. Real-time visitors, top pages, traffic sources — all in one clean view.</div>
+            </div>
+            <div class="lp-step">
+              <div class="lp-step-num">03</div>
+              <div class="lp-step-title">Delete your cookie banner</div>
+              <div class="lp-step-desc">Seriously. No cookies means no consent required. Your visitors get a cleaner experience. You get more accurate data.</div>
+            </div>
+          </div>
+
+          <!-- Final CTA -->
+          <div class="lp-final-cta">
+            <h2>Start knowing your traffic.</h2>
+            <p>Free up to 10,000 pageviews/month. No credit card. No cookie banner. Just data.</p>
+            <div class="flex" style="justify-content:center; gap: var(--space-3);">
+              <a href="#" class="btn btn-primary btn-lg">Create free account</a>
+              <a href="#" class="btn btn-ghost btn-lg">Read the docs →</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ────────────────────────────────
+         6. UI COMPONENTS
+    ──────────────────────────────── -->
+    <section class="section" id="components">
+      <div class="section-header">
+        <div class="section-label">06 — UI Components</div>
+        <h2 class="section-title">Components</h2>
+        <p class="section-desc">Production-ready UI primitives. Hover states are live — try them.</p>
+      </div>
+
+      <!-- Buttons -->
+      <div class="component-group">
+        <div class="component-group-title">Buttons</div>
+        <div class="component-row">
+          <button class="btn btn-primary">Primary</button>
+          <button class="btn btn-secondary">Secondary</button>
+          <button class="btn btn-ghost">Ghost</button>
+          <button class="btn btn-danger">Danger</button>
+        </div>
+        <div class="component-row" style="margin-top: var(--space-3);">
+          <button class="btn btn-primary btn-sm">Small Primary</button>
+          <button class="btn btn-secondary btn-sm">Small Secondary</button>
+          <button class="btn btn-primary btn-lg">Large Primary</button>
+          <button class="btn btn-primary" style="opacity:0.4; cursor:not-allowed;">Disabled</button>
+        </div>
+      </div>
+
+      <!-- Badges -->
+      <div class="component-group">
+        <div class="component-group-title">Badges & Status</div>
+        <div class="component-row">
+          <span class="badge badge-success"><span class="dot"></span>Live</span>
+          <span class="badge badge-warning"><span class="dot"></span>Warning</span>
+          <span class="badge badge-danger"><span class="dot"></span>Error</span>
+          <span class="badge badge-info">New</span>
+          <span class="badge badge-neutral">Draft</span>
+          <span class="badge badge-success">GDPR ✓</span>
+          <span class="badge badge-info">Free Plan</span>
+          <span class="badge badge-neutral">Beta</span>
+        </div>
+      </div>
+
+      <!-- Inputs -->
+      <div class="component-group">
+        <div class="component-group-title">Form Inputs</div>
+        <div class="component-row" style="align-items: flex-start; flex-wrap: wrap;">
+          <div class="input-group">
+            <label class="input-label">Website URL</label>
+            <input type="text" class="input" placeholder="https://yoursite.com" />
+            <span class="input-hint">We'll verify ownership with a script tag</span>
+          </div>
+          <div class="input-group">
+            <label class="input-label">Work email</label>
+            <input type="email" class="input input-error" value="notanemail" />
+            <span class="input-hint error">Enter a valid email address</span>
+          </div>
+          <div class="input-group">
+            <label class="input-label">Site name</label>
+            <input type="text" class="input" placeholder="My Portfolio" />
+            <span class="input-hint">Shown on your dashboard</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cards -->
+      <div class="component-group">
+        <div class="component-group-title">Stat Cards</div>
+        <div class="cards-row">
+          <div class="card">
+            <div class="card-title">Unique Visitors</div>
+            <div class="card-meta">Last 30 days</div>
+            <div class="card-stat-value">24,817</div>
+            <div class="card-stat-delta">↑ +12.4% vs last month</div>
+          </div>
+          <div class="card">
+            <div class="card-title">Pageviews</div>
+            <div class="card-meta">Last 30 days</div>
+            <div class="card-stat-value">91,204</div>
+            <div class="card-stat-delta">↑ +8.1% vs last month</div>
+          </div>
+          <div class="card">
+            <div class="card-title">Bounce Rate</div>
+            <div class="card-meta">Last 30 days</div>
+            <div class="card-stat-value">41.2%</div>
+            <div class="card-stat-delta negative">↓ -3.2pts vs last month</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Toggles -->
+      <div class="component-group">
+        <div class="component-group-title">Toggles</div>
+        <div class="component-row" style="gap: var(--space-8);">
+          <div class="toggle-wrap" onclick="this.querySelector('.toggle').classList.toggle('on')">
+            <div class="toggle on"></div>
+            <span class="toggle-label">Public dashboard</span>
+          </div>
+          <div class="toggle-wrap" onclick="this.querySelector('.toggle').classList.toggle('on')">
+            <div class="toggle"></div>
+            <span class="toggle-label">Email reports</span>
+          </div>
+          <div class="toggle-wrap" onclick="this.querySelector('.toggle').classList.toggle('on')">
+            <div class="toggle on"></div>
+            <span class="toggle-label">Goal tracking</span>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ────────────────────────────────
+         7. DASHBOARD DEMO
+    ──────────────────────────────── -->
+    <section class="section" id="dashboard">
+      <div class="section-header">
+        <div class="section-label">07 — Usage Example</div>
+        <h2 class="section-title">Dashboard</h2>
+        <p class="section-desc">Components in context — a representative analytics dashboard view.</p>
+      </div>
+
+      <div class="dashboard-frame">
+        <!-- Topbar -->
+        <div class="dashboard-topbar">
+          <div class="dashboard-topbar-left">
+            <div class="site-selector">
+              <svg width="14" height="14" viewBox="0 0 28 28" fill="none">
+                <rect x="5" y="7" width="18" height="3" rx="1.5" fill="#00E5C3"/>
+                <rect x="5" y="12.5" width="14" height="3" rx="1.5" fill="#00E5C3" opacity="0.65"/>
+                <rect x="5" y="18" width="10" height="3" rx="1.5" fill="#00E5C3" opacity="0.35"/>
+              </svg>
+              stratum.so
+              <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 4l3 3 3-3" stroke="#4A5568" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </div>
+            <div style="display:flex; gap: 4px;">
+              <button class="btn btn-secondary btn-sm" style="font-family: var(--font-display); font-size:11px;">7d</button>
+              <button class="btn btn-primary btn-sm" style="font-family: var(--font-display); font-size:11px;">30d</button>
+              <button class="btn btn-secondary btn-sm" style="font-family: var(--font-display); font-size:11px;">12m</button>
+            </div>
+          </div>
+          <div style="display:flex; align-items:center; gap: var(--space-4);">
+            <div class="live-count"><div class="live-dot"></div> 47 online now</div>
+            <button class="btn btn-secondary btn-sm">Share dashboard</button>
+          </div>
+        </div>
+
+        <!-- Body -->
+        <div class="dashboard-body">
+          <div class="dashboard-main">
+            <!-- Stats row -->
+            <div class="dashboard-stats">
+              <div class="dash-stat">
+                <div class="dash-stat-label">Visitors</div>
+                <div class="dash-stat-value">24,817</div>
+                <div class="dash-stat-delta up">↑ 12.4%</div>
+              </div>
+              <div class="dash-stat">
+                <div class="dash-stat-label">Pageviews</div>
+                <div class="dash-stat-value">91,204</div>
+                <div class="dash-stat-delta up">↑ 8.1%</div>
+              </div>
+              <div class="dash-stat">
+                <div class="dash-stat-label">Bounce Rate</div>
+                <div class="dash-stat-value">41.2%</div>
+                <div class="dash-stat-delta down">↓ 3.2pts</div>
+              </div>
+              <div class="dash-stat">
+                <div class="dash-stat-label">Avg Duration</div>
+                <div class="dash-stat-value">2m 34s</div>
+                <div class="dash-stat-delta up">↑ 0.4%</div>
+              </div>
+            </div>
+
+            <!-- Chart -->
+            <div class="chart-area" id="chart">
+              <!-- bars injected by JS -->
+            </div>
+          </div>
+
+          <!-- Sidebar sources -->
+          <div class="dashboard-side">
+            <div class="sources-title">Top Sources</div>
+            <div class="source-row">
+              <div class="source-icon">🔍</div>
+              <div class="source-name">Google</div>
+              <div class="source-bar-wrap"><div class="source-bar"><div class="source-bar-fill" style="width:78%"></div></div></div>
+              <div class="source-pct">78%</div>
+            </div>
+            <div class="source-row">
+              <div class="source-icon">🐦</div>
+              <div class="source-name">Twitter / X</div>
+              <div class="source-bar-wrap"><div class="source-bar"><div class="source-bar-fill" style="width:45%"></div></div></div>
+              <div class="source-pct">45%</div>
+            </div>
+            <div class="source-row">
+              <div class="source-icon">💼</div>
+              <div class="source-name">LinkedIn</div>
+              <div class="source-bar-wrap"><div class="source-bar"><div class="source-bar-fill" style="width:31%"></div></div></div>
+              <div class="source-pct">31%</div>
+            </div>
+            <div class="source-row">
+              <div class="source-icon">📰</div>
+              <div class="source-name">Hacker News</div>
+              <div class="source-bar-wrap"><div class="source-bar"><div class="source-bar-fill" style="width:18%"></div></div></div>
+              <div class="source-pct">18%</div>
+            </div>
+            <div class="source-row">
+              <div class="source-icon">🌐</div>
+              <div class="source-name">Direct</div>
+              <div class="source-bar-wrap"><div class="source-bar"><div class="source-bar-fill" style="width:12%"></div></div></div>
+              <div class="source-pct">12%</div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="sources-title">Top Pages</div>
+            <div class="source-row">
+              <div class="source-name" style="font-family: var(--font-display); font-size:11px;">/</div>
+              <div class="source-pct">8,412</div>
+            </div>
+            <div class="source-row">
+              <div class="source-name" style="font-family: var(--font-display); font-size:11px;">/pricing</div>
+              <div class="source-pct">3,204</div>
+            </div>
+            <div class="source-row">
+              <div class="source-name" style="font-family: var(--font-display); font-size:11px;">/docs</div>
+              <div class="source-pct">2,887</div>
+            </div>
+            <div class="source-row">
+              <div class="source-name" style="font-family: var(--font-display); font-size:11px;">/blog/ga4</div>
+              <div class="source-pct">1,540</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Copy toast -->
+  <div class="toast" id="toast">Copied to clipboard</div>
+
+  <script>
+    // ═══════════════════════════════════════════════
+    // CHART — generate bars
+    // ═══════════════════════════════════════════════
+    const chartData = [
+      { label: 'Mar 3', v: 42 }, { label: 'Mar 4', v: 58 }, { label: 'Mar 5', v: 51 },
+      { label: 'Mar 6', v: 67 }, { label: 'Mar 7', v: 44 }, { label: 'Mar 8', v: 39 },
+      { label: 'Mar 9', v: 31 }, { label: 'Mar 10', v: 55 }, { label: 'Mar 11', v: 72 },
+      { label: 'Mar 12', v: 88 }, { label: 'Mar 13', v: 65 }, { label: 'Mar 14', v: 79 },
+      { label: 'Mar 15', v: 91 }, { label: 'Mar 16', v: 84 }, { label: 'Mar 17', v: 70 },
+      { label: 'Mar 18', v: 63 }, { label: 'Mar 19', v: 58 }, { label: 'Mar 20', v: 47 },
+      { label: 'Mar 21', v: 52 }, { label: 'Mar 22', v: 69 }, { label: 'Mar 23', v: 75 },
+      { label: 'Mar 24', v: 82 }, { label: 'Mar 25', v: 94 }, { label: 'Mar 26', v: 88 },
+      { label: 'Mar 27', v: 76 }, { label: 'Mar 28', v: 71 }, { label: 'Mar 29', v: 83 },
+      { label: 'Mar 30', v: 96 }, { label: 'Mar 31', v: 100 }, { label: 'Apr 1', v: 87, highlight: true }
+    ];
+
+    const chart = document.getElementById('chart');
+    const max = Math.max(...chartData.map(d => d.v));
+
+    chartData.forEach((d, i) => {
+      const bar = document.createElement('div');
+      bar.className = 'chart-bar' + (d.highlight ? ' highlight' : '');
+      bar.style.height = (d.v / max * 85) + '%';
+      bar.title = `${d.label}: ${d.v * 247} visitors`;
+      chart.appendChild(bar);
+    });
+
+    // ═══════════════════════════════════════════════
+    // COPY COLOR
+    // ═══════════════════════════════════════════════
+    const toast = document.getElementById('toast');
+    let toastTimer;
+
+    function copyColor(hex) {
+      navigator.clipboard.writeText(hex).then(() => {
+        toast.textContent = `Copied ${hex}`;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 2000);
+      });
+    }
+
+    // ═══════════════════════════════════════════════
+    // SECTION SCROLL ANIMATIONS
+    // ═══════════════════════════════════════════════
+    const sections = document.querySelectorAll('.section');
+    const navLinks = document.querySelectorAll('.sidebar-nav a');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+
+          // Update active nav
+          const id = entry.target.id;
+          navLinks.forEach(link => {
+            link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+          });
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+
+    sections.forEach(s => observer.observe(s));
+
+    // ═══════════════════════════════════════════════
+    // SMOOTH NAV CLICK
+    // ═══════════════════════════════════════════════
+    navLinks.forEach(link => {
+      link.addEventListener('click', e => {
+        e.preventDefault();
+        const target = document.querySelector(link.getAttribute('href'));
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+  </script>
+</body>
+</html>
